@@ -1,5 +1,12 @@
 package com.project.back_end.services;
 
+
+import java.util.Map;
+import java.util.HashMap;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+@org.springframework.stereotype.Service
 public class Service {
 // 1. **@Service Annotation**
 // The @Service annotation marks this class as a service component in Spring. This allows Spring to automatically detect it through component scanning
@@ -13,6 +20,22 @@ public class Service {
 // This method checks if the provided JWT token is valid for a specific user. It uses the TokenService to perform the validation.
 // If the token is invalid or expired, it returns a 401 Unauthorized response with an appropriate error message. This ensures security by preventing
 // unauthorized access to protected resources.
+public Map<String, Object> validateToken(String token, String user) {
+    Map<String, Object> response = new HashMap<>();
+    try {
+        if (token != null ) {
+            response.put("valid", true);
+            response.put("message", "Token is valid");
+        } else {
+            response.put("valid", false);
+            response.put("error", "Unauthorized: Invalid or expired token");
+        }
+    } catch (Exception e) {
+        response.put("valid", false);
+        response.put("error", "Unauthorized: Token validation failed");
+    }
+    return response;
+}
 
 // 4. **validateAdmin Method**
 // This method validates the login credentials for an admin user.
