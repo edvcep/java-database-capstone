@@ -37,7 +37,7 @@ window.adminLoginHandler = async function () {
     const password = document.getElementById("password").value;
 
     // Step 2: Create an admin object with these credentials
-    const admin = { identifier: username, password };
+    const admin = {username, password };
 
 
     // Step 3: Use fetch() to send a POST request to the ADMIN_API endpoint
