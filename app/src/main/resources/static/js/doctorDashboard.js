@@ -23,7 +23,7 @@ let selectedDate = new Date().toISOString().split("T")[0];
 const token = localStorage.getItem("token");
 
 // Initialize patientName to null (used for filtering by name)
-let patientName = null;
+let patientName = "null";
 
 // 3. Setup Search Bar Functionality
 // Add an 'input' event listener to the search bar

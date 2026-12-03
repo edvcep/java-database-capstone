@@ -11,6 +11,7 @@ import { openModal } from "../components/modals.js";
 import { getDoctors, filterDoctors, saveDoctor } from "./services/doctorServices.js";
 import { createDoctorCard } from "./components/doctorCard.js";
 
+
 // 2. Event Binding for "Add Doctor" button
 // When clicked, it opens a modal form using openModal('addDoctor')
 const addDocBtn = document.getElementById("addDocBtn");
