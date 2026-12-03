@@ -1,20 +1,19 @@
-<!DOCTYPE>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">`
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" th:href="@{/assets/images/logo/logo.png}" />
-<title>Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" th:href="@{/assets/images/logo/logo.png}" />
+    <title>Admin Dashboard</title>
 
-<!-- CSS Stylesheets -->
-<link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
-<link rel="stylesheet" th:href="@{/assets/css/style.css}">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}">
 
-<!--Link JavaScript Files (with `defer`) -->
-<script th:src="@{/js/render.js}" defer></script>
- <script th:src="@{/js/util.js}" defer></script>
- <script th:src="@{/js/components/header.js}" defer></script>
-<script th:src="@{/js/components/footer.js}" defer></script>
-
+    <!-- Link JavaScript Files (with `defer`) -->
+    <script th:src="@{/js/util.js}" defer></script>
+    <script th:src="@{/js/render.js}" defer></script>
+    <script th:src="@{/js/components/header.js}" defer></script>
+    <script th:src="@{/js/components/footer.js}" defer></script>
 </head>
 
 <body onload="renderContent()">
