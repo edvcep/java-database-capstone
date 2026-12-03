@@ -37,7 +37,8 @@ window.adminLoginHandler = async function () {
     const password = document.getElementById("password").value;
 
     // Step 2: Create an admin object with these credentials
-    const admin = { username, password };
+    const admin = { identifier: username, password };
+
 
     // Step 3: Use fetch() to send a POST request to the ADMIN_API endpoint
     const response = await fetch(ADMIN_API, {
@@ -71,7 +72,7 @@ window.doctorLoginHandler = async function () {
     const password = document.getElementById("password").value;
 
     // Step 2: Create a doctor object with these credentials
-    const doctor = { email, password };
+    const doctor = { identifier: email, password };
 
     // Step 3: Use fetch() to send a POST request to the DOCTOR_API endpoint
     const response = await fetch(DOCTOR_API, {
