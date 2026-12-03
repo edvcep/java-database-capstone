@@ -17,7 +17,7 @@ public class DashboardController {
     @GetMapping("/adminDashboard/{token}")
     public String adminDashboard(@PathVariable String token) {
         ResponseEntity<Map<String, String>> response = service.validateToken(token, "admin");
-        if (response.getBody() == null || response.getBody().isEmpty()) {
+        if (response.getStatusCode().is2xxSuccessful()) {
             return "admin/adminDashboard";
         }
         return "redirect:/";
@@ -26,7 +26,7 @@ public class DashboardController {
     @GetMapping("/doctorDashboard/{token}")
     public String doctorDashboard(@PathVariable String token) {
         ResponseEntity<Map<String, String>> response = service.validateToken(token, "doctor");
-        if (response.getBody() == null || response.getBody().isEmpty()) {
+        if (response.getStatusCode().is2xxSuccessful()) {
             return "doctor/doctorDashboard";
         }
         return "redirect:/";
