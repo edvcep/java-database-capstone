@@ -95,10 +95,11 @@ export function openModal(type) {
   } else if (type === 'patientLogin') {
     document.getElementById('loginBtn').addEventListener('click', loginPatient);
   } else if (type === 'addDoctor') {
-    document.getElementById('saveDoctorBtn').addEventListener('click', adminAddDoctor);
+    document.getElementById('saveDoctorBtn').addEventListener('click', window.adminAddDoctor);
   } else if (type === 'adminLogin') {
     document.getElementById('adminLoginBtn').addEventListener('click', adminLoginHandler);
   } else if (type === 'doctorLogin') {
     document.getElementById('doctorLoginBtn').addEventListener('click', doctorLoginHandler);
   }
 }
+

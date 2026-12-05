@@ -88,14 +88,17 @@ export function showBookingOverlay(e, doctor, patient) {
 
 // Filter Input
 document.getElementById("searchBar").addEventListener("input", filterDoctorsOnChange);
-document.getElementById("filterTime").addEventListener("change", filterDoctorsOnChange);
-document.getElementById("filterSpecialty").addEventListener("change", filterDoctorsOnChange);
+document.getElementById("filterTime")?.addEventListener("change", filterDoctorsOnChange);
+document.getElementById("filterSpecialty")?.addEventListener("change", filterDoctorsOnChange);
 
 
 
 function filterDoctorsOnChange() {
   const searchBar = document.getElementById("searchBar").value.trim();
-  const filterTime = document.getElementById("filterTime").value;
+  const filterTime = document.getElementById("filterTime");
+if (filterTime) {
+  filterTime.addEventListener("change", filterDoctorsOnChange);
+}
   const filterSpecialty = document.getElementById("filterSpecialty").value;
 
 

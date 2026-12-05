@@ -6,8 +6,9 @@
     <title>Admin Dashboard</title>
 
     <!-- CSS Stylesheets -->
-    <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
-    <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+    <link rel="stylesheet" th:href="@{../../assets/css/adminDashboard.css}">
+    <link rel="stylesheet" th:href="@{../../assets/css/style.css}">
+
 
     <!-- Link JavaScript Files (with `defer`) -->
     <script th:src="@{/js/util.js}" defer></script>
@@ -55,8 +56,11 @@
     </div>
 
 
+    <script type="module">
+        import { openModal } from "/js/components/modals.js";
+        window.openModal = openModal;
+    </script>
     <script type="module" th:src="@{/js/adminDashboard.js}" defer></script>
-    <script type="module" th:src="@{/js/components/doctorCard.js}" defer></script>
 </body>
 
 <!-- 
