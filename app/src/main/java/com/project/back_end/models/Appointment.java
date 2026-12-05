@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonAlias;
 
 @Entity
 public class Appointment {
@@ -32,7 +33,7 @@ public class Appointment {
 
     @Future(message = "Appointment time must be in the future")
     @NotNull(message = "Appointment time cannot be null")
-    @JsonProperty("appointment_time")
+    @JsonAlias({"appointmentTime", "appointment_time"})
     private LocalDateTime appointmentTime;
 
     @NotNull(message = "Status cannot be null")

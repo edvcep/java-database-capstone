@@ -21,13 +21,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Event-Delegation für Suchleiste und Filter-Dropdowns (funktioniert auch nach DOM-Updates)
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "searchBar") {
+    filterDoctorsOnChange();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target && (e.target.id === "filterTime" || e.target.id === "filterSpecialty")) {
+    filterDoctorsOnChange();
+  }
+});
+
 function loadDoctorCards() {
   getDoctors()
     .then(doctors => {
       const contentDiv = document.getElementById("content");
+      if (!contentDiv) return;
       contentDiv.innerHTML = "";
 
-      doctors.forEach(doctor => {
+      const doctorList = Array.isArray(doctors) ? doctors : (doctors?.doctors || []);
+      doctorList.forEach(doctor => {
         const card = createDoctorCard(doctor);
         contentDiv.appendChild(card);
       });
@@ -37,24 +52,20 @@ function loadDoctorCards() {
     });
 }
 
-// Filter Input
-document.getElementById("searchBar").addEventListener("input", filterDoctorsOnChange);
-document.getElementById("filterTime").addEventListener("change", filterDoctorsOnChange);
-document.getElementById("filterSpecialty").addEventListener("change", filterDoctorsOnChange);
-
 function filterDoctorsOnChange() {
-  const searchBar = document.getElementById("searchBar").value.trim();
-  const filterTime = document.getElementById("filterTime").value;
-  const filterSpecialty = document.getElementById("filterSpecialty").value;
+  const searchBarVal = document.getElementById("searchBar")?.value.trim() || "";
+  const filterTimeVal = document.getElementById("filterTime")?.value || "";
+  const filterSpecialtyVal = document.getElementById("filterSpecialty")?.value || "";
 
-  const name = searchBar.length > 0 ? searchBar : null;
-  const time = filterTime.length > 0 ? filterTime : null;
-  const specialty = filterSpecialty.length > 0 ? filterSpecialty : null;
+  const name = searchBarVal.length > 0 ? searchBarVal : null;
+  const time = filterTimeVal.length > 0 ? filterTimeVal : null;
+  const specialty = filterSpecialtyVal.length > 0 ? filterSpecialtyVal : null;
 
   filterDoctors(name, time, specialty)
     .then(response => {
-      const doctors = response.doctors;
+      const doctors = Array.isArray(response) ? response : (response?.doctors || []);
       const contentDiv = document.getElementById("content");
+      if (!contentDiv) return;
       contentDiv.innerHTML = "";
 
       if (doctors.length > 0) {
@@ -74,17 +85,21 @@ function filterDoctorsOnChange() {
 
 window.signupPatient = async function () {
   try {
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    const phone = document.getElementById("phone").value;
-    const address = document.getElementById("address").value;
+    const name = document.getElementById("name")?.value.trim();
+    const email = document.getElementById("email")?.value.trim();
+    const password = document.getElementById("password")?.value;
+    const phone = document.getElementById("phone")?.value.trim();
+    const address = document.getElementById("address")?.value.trim();
 
     const data = { name, email, password, phone, address };
     const { success, message } = await patientSignup(data);
     if (success) {
       alert(message);
-      document.getElementById("modal").style.display = "none";
+      const modal = document.getElementById("modal");
+      if (modal) {
+        modal.classList.remove("show");
+        modal.style.display = "none";
+      }
       window.location.reload();
     } else {
       alert(message);
@@ -97,8 +112,8 @@ window.signupPatient = async function () {
 
 window.loginPatient = async function () {
   try {
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const email = document.getElementById("email")?.value.trim();
+    const password = document.getElementById("password")?.value;
 
     const data = {
       identifier: email, // Passend zum Login.java DTO im Backend

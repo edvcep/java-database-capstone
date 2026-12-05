@@ -129,7 +129,7 @@ export async function filterDoctors(name, time, specialty) {
     // Handle cases where no filters are applied by passing 'null' safely
     const filterName = name ? encodeURIComponent(name) : 'null';
     const today = new Date().toLocaleDateString('en-CA'); // Ergibt z. B. "2026-12-05"
-    const filterTime = time ? encodeURIComponent(time) : today;
+    const filterTime = time ? encodeURIComponent(time) : 'null';
     const filterSpecialty = specialty ? encodeURIComponent(specialty) : 'null';
 
     // Construct the GET request URL with name, time, and specialty as path parameters

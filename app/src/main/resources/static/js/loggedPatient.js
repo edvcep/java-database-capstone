@@ -1,21 +1,23 @@
 // loggedPatient.js 
-import { getDoctors } from './services/doctorServices.js';
+import { getDoctors, filterDoctors } from './services/doctorServices.js';
 import { createDoctorCard } from './components/doctorCard.js';
-import { filterDoctors } from './services/doctorServices.js';
 import { bookAppointment } from './services/appointmentRecordService.js';
 
-
 document.addEventListener("DOMContentLoaded", () => {
-  loadDoctorCards();
+  if (document.getElementById("content")) {
+    loadDoctorCards();
+  }
 });
 
 function loadDoctorCards() {
   getDoctors()
     .then(doctors => {
       const contentDiv = document.getElementById("content");
+      if (!contentDiv) return;
       contentDiv.innerHTML = "";
 
-      doctors.forEach(doctor => {
+      const doctorList = Array.isArray(doctors) ? doctors : (doctors?.doctors || []);
+      doctorList.forEach(doctor => {
         const card = createDoctorCard(doctor);
         contentDiv.appendChild(card);
       });
@@ -26,10 +28,6 @@ function loadDoctorCards() {
 }
 
 export function showBookingOverlay(e, doctor, patient) {
-  const button = e.target;
-  const rect = button.getBoundingClientRect();
-  console.log(patient.name)
-  console.log(patient)
   const ripple = document.createElement("div");
   ripple.classList.add("ripple-overlay");
   ripple.style.left = `${e.clientX}px`;
@@ -62,15 +60,20 @@ export function showBookingOverlay(e, doctor, patient) {
   modalApp.querySelector(".confirm-booking").addEventListener("click", async () => {
     const date = modalApp.querySelector("#appointment-date").value;
     const time = modalApp.querySelector("#appointment-time").value;
+
+    if (!date || !time) {
+      alert("Please select both a date and a time.");
+      return;
+    }
+
     const token = localStorage.getItem("token");
-    const startTime = time.split('-')[0];
+    const startTime = time.split('-')[0].trim();
     const appointment = {
       doctor: { id: doctor.id },
       patient: { id: patient.id },
       appointmentTime: `${date}T${startTime}:00`,
       status: 0
     };
-
 
     const { success, message } = await bookAppointment(appointment, token);
 
@@ -84,43 +87,42 @@ export function showBookingOverlay(e, doctor, patient) {
   });
 }
 
+// Event-Delegation für Suchleiste und Filter-Dropdowns
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "searchBar") {
+    filterDoctorsOnChange();
+  }
+});
 
-
-// Filter Input
-document.getElementById("searchBar").addEventListener("input", filterDoctorsOnChange);
-document.getElementById("filterTime")?.addEventListener("change", filterDoctorsOnChange);
-document.getElementById("filterSpecialty")?.addEventListener("change", filterDoctorsOnChange);
-
-
+document.addEventListener("change", (e) => {
+  if (e.target && (e.target.id === "filterTime" || e.target.id === "filterSpecialty")) {
+    filterDoctorsOnChange();
+  }
+});
 
 function filterDoctorsOnChange() {
-  const searchBar = document.getElementById("searchBar").value.trim();
-  const filterTime = document.getElementById("filterTime");
-if (filterTime) {
-  filterTime.addEventListener("change", filterDoctorsOnChange);
-}
-  const filterSpecialty = document.getElementById("filterSpecialty").value;
+  const searchBarVal = document.getElementById("searchBar")?.value.trim() || "";
+  const filterTimeVal = document.getElementById("filterTime")?.value || "";
+  const filterSpecialtyVal = document.getElementById("filterSpecialty")?.value || "";
 
-
-  const name = searchBar.length > 0 ? searchBar : null;
-  const time = filterTime.length > 0 ? filterTime : null;
-  const specialty = filterSpecialty.length > 0 ? filterSpecialty : null;
+  const name = searchBarVal.length > 0 ? searchBarVal : null;
+  const time = filterTimeVal.length > 0 ? filterTimeVal : null;
+  const specialty = filterSpecialtyVal.length > 0 ? filterSpecialtyVal : null;
 
   filterDoctors(name, time, specialty)
     .then(response => {
-      const doctors = response.doctors;
+      const doctors = Array.isArray(response) ? response : (response?.doctors || []);
       const contentDiv = document.getElementById("content");
+      if (!contentDiv) return;
       contentDiv.innerHTML = "";
 
       if (doctors.length > 0) {
-        console.log(doctors);
         doctors.forEach(doctor => {
           const card = createDoctorCard(doctor);
           contentDiv.appendChild(card);
         });
       } else {
         contentDiv.innerHTML = "<p>No doctors found with the given filters.</p>";
-        console.log("Nothing");
       }
     })
     .catch(error => {
@@ -131,11 +133,11 @@ if (filterTime) {
 
 export function renderDoctorCards(doctors) {
   const contentDiv = document.getElementById("content");
+  if (!contentDiv) return;
   contentDiv.innerHTML = "";
 
   doctors.forEach(doctor => {
     const card = createDoctorCard(doctor);
     contentDiv.appendChild(card);
   });
-
 }
