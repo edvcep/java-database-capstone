@@ -83,12 +83,17 @@ export function openModal(type) {
     return;
   }
 
+  const modal = document.getElementById('modal');
   document.getElementById('modal-body').innerHTML = modalContent;
-  document.getElementById('modal').style.display = 'block';
+  modal.style.display = 'flex';
+  modal.classList.add('show');
 
   document.getElementById('closeModal').onclick = () => {
-    document.getElementById('modal').style.display = 'none';
+    modal.classList.remove('show');
+    modal.style.display = 'none';
   };
+
+  
 
   if (type === 'patientSignup') {
     document.getElementById('signupBtn').addEventListener('click', signupPatient);
